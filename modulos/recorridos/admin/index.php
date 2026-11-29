@@ -43,7 +43,7 @@ rec_cabecera('Administrar recorridos');
 <div class="rejilla">
   <?php foreach ($recorridos as $fila): ?>
     <?php $id = (int)$fila['id']; ?>
-    <article class="tarjeta tarjeta__cuerpo">
+    <article class="tarjeta tarjeta__cuerpo rec-tarjeta rec-admin-tarjeta">
       <h2 class="tarjeta__titulo"><?= e($fila['titulo']) ?></h2>
       <p><?= e($fila['carrera']) ?> · <strong><?= e(ucfirst($fila['estado'])) ?></strong></p>
       <ul>

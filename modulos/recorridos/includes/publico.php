@@ -65,9 +65,10 @@ function rec_mostrar_medio(array $medio, string $titulo): void
 
 function rec_enlace_escena(?array $escena, int $id, string $texto): void
 {
+    $flecha = $texto === 'Anterior' ? '←' : '→';
     if ($escena): ?>
-      <a class="boton boton--secundario" href="<?= e('ver.php?id=' . $id . '&escena=' . (int)$escena['id']) ?>#escenas"><?= e($texto) ?></a>
+      <a class="boton boton--secundario rec-flecha" href="<?= e('ver.php?id=' . $id . '&escena=' . (int)$escena['id']) ?>#escenas" aria-label="<?= e($texto) ?>" title="<?= e($texto) ?>"><?= e($flecha) ?></a>
     <?php else: ?>
-      <button type="button" class="boton boton--secundario" disabled><?= e($texto) ?></button>
+      <button type="button" class="boton boton--secundario rec-flecha" aria-label="<?= e($texto) ?>" title="<?= e($texto) ?>" disabled><?= e($flecha) ?></button>
     <?php endif;
 }

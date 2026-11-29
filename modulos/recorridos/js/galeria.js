@@ -1,47 +1,108 @@
-// Cada botón abre el diálogo de un punto. El carrusel avanza por pantallas.
-for (const boton of document.querySelectorAll('[data-abrir]')) {
-  const dialogo = document.getElementById(boton.dataset.abrir);
-  const carrusel = dialogo.querySelector('.rec-carrusel');
-  const archivos = carrusel.children;
-  const contador = dialogo.querySelector('[data-contador]');
-  let actual = 0;
+// Carrusel integrado al visor principal. El selector cambia el grupo de medios;
+// las flechas y el gesto táctil solo recorren los archivos del grupo seleccionado.
+const visorEscena = document.getElementById('rec-visor-escena');
+const pistaVisor = document.getElementById('rec-visor-pista');
+const selectorPunto = document.getElementById('punto-interes-selector');
+const controlesVisor = document.getElementById('rec-visor-controles');
+const puntosVisor = document.getElementById('rec-visor-puntos');
 
-  function indicar(indice) {
-    if (indice !== actual) archivos[actual]?.querySelector('video, audio')?.pause();
-    actual = indice;
-    if (contador) contador.textContent = `${actual + 1} de ${archivos.length}`;
+if (visorEscena && pistaVisor && selectorPunto && controlesVisor && puntosVisor) {
+  const archivosVisor = [...pistaVisor.children];
+  const flechas = [...controlesVisor.querySelectorAll('[data-archivo-paso]')];
+  let grupoActual = '';
+  let inicioGrupo = 0;
+  let cantidadGrupo = 1;
+  let indiceActual = 0;
+  let inicioToque = null;
+
+  function pausarMedios() {
+    pistaVisor.querySelectorAll('video, audio').forEach(medio => medio.pause());
   }
 
-  boton.addEventListener('click', () => {
-    dialogo.showModal();
-    carrusel.scrollLeft = 0;
-    indicar(0);
-  });
-  dialogo.addEventListener('close', () => {
-    dialogo.querySelectorAll('video, audio').forEach(medio => medio.pause());
-    boton.focus();
-  });
-  if (archivos.length < 2) continue;
+  function moverPista() {
+    const ancho = visorEscena.clientWidth;
+    pistaVisor.style.transform = `translate3d(${-indiceActual * ancho}px, 0, 0)`;
+  }
 
-  carrusel.addEventListener('scroll', () => {
-    if (!carrusel.clientWidth) return;
-    const indice = Math.round(carrusel.scrollLeft / carrusel.clientWidth);
-    indicar(Math.max(0, Math.min(indice, archivos.length - 1)));
+  function actualizarIndicadores() {
+    const puntos = [...puntosVisor.children];
+    puntos.forEach((punto, indice) => {
+      punto.classList.toggle('activo', indice === indiceActual);
+      punto.setAttribute('aria-current', indice === indiceActual ? 'true' : 'false');
+    });
+    controlesVisor.hidden = cantidadGrupo < 2;
+    puntosVisor.hidden = cantidadGrupo < 2;
+  }
+
+  function mostrarIndice(indice, animar = true) {
+    const destino = Math.max(0, Math.min(indice, cantidadGrupo - 1));
+    if (destino !== indiceActual) pausarMedios();
+    indiceActual = destino;
+    pistaVisor.classList.toggle('sin-transicion', !animar);
+    moverPista();
+    actualizarIndicadores();
+    if (!animar) {
+      requestAnimationFrame(() => pistaVisor.classList.remove('sin-transicion'));
+    }
+  }
+
+  function cambiarGrupo(id, opcion) {
+    grupoActual = id;
+    inicioGrupo = Number(opcion.dataset.inicio || 0);
+    cantidadGrupo = Math.max(1, Number(opcion.dataset.cantidad || 1));
+    indiceActual = 0;
+    visorEscena.dataset.grupoActual = id;
+    pausarMedios();
+
+    archivosVisor.forEach((archivo, indice) => {
+      archivo.hidden = indice < inicioGrupo || indice >= inicioGrupo + cantidadGrupo;
+    });
+
+    puntosVisor.replaceChildren();
+    if (cantidadGrupo > 1) {
+      for (let indice = 0; indice < cantidadGrupo; indice += 1) {
+        const punto = document.createElement('button');
+        punto.type = 'button';
+        punto.className = 'rec-visor-escena__punto';
+        punto.setAttribute('aria-label', `Mostrar archivo ${indice + 1} de ${cantidadGrupo}`);
+        punto.addEventListener('click', () => mostrarIndice(indice));
+        puntosVisor.append(punto);
+      }
+    }
+    mostrarIndice(0, false);
+  }
+
+  flechas.forEach(flecha => {
+    flecha.addEventListener('click', () => {
+      const paso = Number(flecha.dataset.archivoPaso);
+      const siguiente = (indiceActual + paso + cantidadGrupo) % cantidadGrupo;
+      mostrarIndice(siguiente);
+    });
+  });
+
+  selectorPunto.addEventListener('change', () => {
+    cambiarGrupo(selectorPunto.value, selectorPunto.selectedOptions[0]);
+  });
+
+  // Deslizamiento horizontal táctil: los gestos verticales siguen desplazando la página.
+  visorEscena.addEventListener('touchstart', evento => {
+    if (evento.touches.length !== 1) return;
+    inicioToque = { x: evento.touches[0].clientX, y: evento.touches[0].clientY };
   }, { passive: true });
 
-  function mover(paso) {
-    const destino = (actual + paso + archivos.length) % archivos.length;
-    carrusel.scrollLeft = destino * carrusel.clientWidth;
-    indicar(destino);
-  }
-  for (const control of dialogo.querySelectorAll('[data-paso]')) {
-    control.addEventListener('click', () => mover(Number(control.dataset.paso)));
-  }
-  dialogo.addEventListener('keydown', evento => {
-    if (evento.target.matches('video, audio')) return;
-    if (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight') {
-      evento.preventDefault();
-      mover(evento.key === 'ArrowRight' ? 1 : -1);
+  visorEscena.addEventListener('touchend', evento => {
+    if (!inicioToque || !evento.changedTouches.length || cantidadGrupo < 2) {
+      inicioToque = null;
+      return;
     }
-  });
+    const dx = evento.changedTouches[0].clientX - inicioToque.x;
+    const dy = evento.changedTouches[0].clientY - inicioToque.y;
+    inicioToque = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    const siguiente = (indiceActual + (dx < 0 ? 1 : -1) + cantidadGrupo) % cantidadGrupo;
+    mostrarIndice(siguiente);
+  }, { passive: true });
+
+  window.addEventListener('resize', moverPista);
+  cambiarGrupo('', selectorPunto.selectedOptions[0]);
 }
