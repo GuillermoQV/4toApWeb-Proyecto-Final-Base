@@ -1,4 +1,21 @@
-/* La rejilla, los campos y los botones se heredan de ev-base.css. */
+/* Tarjetas: misma altura, separación constante y acciones alineadas abajo. */
+.rejilla { grid-auto-rows: 1fr; align-items: stretch; }
+.rejilla > .rec-tarjeta,
+.rejilla > .rec-admin-tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  gap: .75rem;
+}
+.rejilla > .rec-tarjeta > *,
+.rejilla > .rec-admin-tarjeta > * { margin-block: 0; }
+.rejilla > .rec-tarjeta > .boton,
+.rejilla > .rec-admin-tarjeta > form { margin-top: auto; }
+.rejilla > .rec-admin-tarjeta > ul { padding-left: 1.5rem; }
+.rejilla > .rec-admin-tarjeta > form { display: flex; align-items: flex-start; }
+
+
 .rec-pantalla { padding-top: 1rem; overflow-wrap: anywhere; }
 .rec-zoom[hidden] { display: none; }
 #escenas, [draggable="true"] { scroll-margin-top: 5rem; }
@@ -14,7 +31,41 @@
 .rec-posicion { max-width: 5rem; }
 .rec-paginas [aria-current="page"] { background: var(--marca-100); }
 
-.rec-reproductor { display: grid; justify-items: center; gap: .75rem; }
+.rec-reproductor { display: block; width: 100%; }
+.rec-reproductor__contenido {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+}
+.rec-reproductor__medio {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.rec-reproductor__medio > * { max-width: 100%; }
+.rec-reproductor__medio .rec-imagen { width: 100%; }
+.rec-reproductor__medio .rec-imagen img,
+.rec-reproductor__medio video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 65vh;
+  margin-inline: auto;
+}
+.rec-escena-selector {
+  flex: 0 0 min(15rem, 30%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .65rem;
+  margin: 0;
+}
+.rec-escena-selector .campo__etiqueta { margin: 0; }
+.rec-escena-selector .campo__control { width: 100%; max-width: 100%; }
 .rec-imagen { display: block; max-width: 100%; }
 .rec-imagen img, .rec-reproductor video, .rec-carrusel video {
   max-height: 60vh;
@@ -51,6 +102,45 @@
   .menu__lista { position: static; min-width: 0; }
 }
 @media (max-width: 36rem) {
-  .rec-escena-nav form { width: 100%; order: 1; }
-  .rec-filtro select, .rec-escena-nav select { width: 100%; }
+  .rec-escena-nav { align-items: stretch; }
+  .rec-escena-flechas { order: 0; }
+  .rec-escena-ir { order: 1; width: 100%; flex-wrap: wrap; }
+  .rec-filtro select { width: 100%; }
+  .rec-reproductor__contenido { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .rec-escena-selector { flex: 1 1 auto; width: 100%; }
+  .rec-reproductor__medio video,
+  .rec-reproductor__medio .rec-imagen img { max-height: 55vh; }
+}
+
+/* Navegación de escenas: flechas y contador a la izquierda; selector a la derecha. */
+.rec-escena-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-block: 1.25rem;
+}
+.rec-escena-flechas {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.rec-escena-contador {
+  margin-left: .5rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.rec-escena-ir {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+}
+@media (max-width: 36rem) {
+  .rec-escena-nav { align-items: flex-start; gap: 1rem; }
+  .rec-escena-flechas { gap: .5rem; }
+  .rec-escena-contador { margin-left: .25rem; }
+  .rec-escena-ir { width: 100%; flex-wrap: wrap; }
 }

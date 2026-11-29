@@ -23,7 +23,7 @@ rec_cabecera('Recorridos virtuales');
 <?php endif; ?>
 <div class="rejilla">
   <?php foreach ($recorridos as $fila): ?>
-    <article class="tarjeta tarjeta__cuerpo">
+    <article class="tarjeta tarjeta__cuerpo rec-tarjeta">
       <p class="leyenda"><?= e($fila['carrera']) ?></p>
       <h2 class="tarjeta__titulo"><?= e($fila['titulo']) ?></h2>
       <p><?= e($fila['descripcion']) ?></p>

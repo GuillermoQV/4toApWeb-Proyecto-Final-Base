@@ -30,20 +30,36 @@ rec_cabecera($escena['titulo'] ?? $recorrido['titulo'], $recorrido['area'], 'esc
   $puntos = rec_puntos($escenaId);
   ?>
   <p><?= e($escena['descripcion']) ?></p>
-  <nav class="fila rec-escena-nav" aria-label="Escenas del recorrido">
-    <?php rec_enlace_escena($escenas[$posicion - 1] ?? null, $id, 'Anterior'); ?>
-    <form class="fila" method="get" action="ver.php#escenas">
+  <nav class="rec-escena-nav" aria-label="Escenas del recorrido">
+    <div class="rec-escena-flechas">
+      <?php rec_enlace_escena($escenas[$posicion - 1] ?? null, $id, 'Anterior'); ?>
+      <?php rec_enlace_escena($escenas[$posicion + 1] ?? null, $id, 'Siguiente'); ?>
+      <span class="rec-escena-contador">Escena <?= $posicion + 1 ?> de <?= count($escenas) ?></span>
+    </div>
+    <form class="rec-escena-ir" method="get" action="ver.php#escenas">
       <input type="hidden" name="id" value="<?= $id ?>">
-      <?php rec_selector('escena', 'Escena ' . ($posicion + 1) . ' de ' . count($escenas), array_column($escenas, 'titulo', 'id'), $escenaId); ?>
-      <button class="boton boton--primario">Ir a escena</button>
+      <input type="hidden" name="escena" value="<?= $escenaId ?>">
+      <button class="boton boton--primario" type="submit">Ir</button>
     </form>
-    <?php rec_enlace_escena($escenas[$posicion + 1] ?? null, $id, 'Siguiente'); ?>
   </nav>
   <div class="panel rec-reproductor">
-    <?php if (empty($archivos[0])): ?><p>Esta escena todavía no tiene medios principales.</p><?php endif; ?>
-    <?php foreach ($archivos[0] ?? [] as $medio) {
-        rec_mostrar_medio($medio, $escena['titulo']);
-    } ?>
+    <div class="rec-reproductor__contenido">
+      <div class="rec-reproductor__medio">
+        <?php if (empty($archivos[0])): ?><p>Esta escena todavía no tiene medios principales.</p><?php endif; ?>
+        <?php foreach ($archivos[0] ?? [] as $medio) {
+            rec_mostrar_medio($medio, $escena['titulo']);
+        } ?>
+      </div>
+      <form class="rec-escena-selector" method="get" action="ver.php#escenas">
+        <input type="hidden" name="id" value="<?= $id ?>">
+        <label class="campo__etiqueta" for="escena-en-imagen">Ir a escena</label>
+        <select class="campo__control" id="escena-en-imagen" name="escena" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
+          <?php foreach (array_column($escenas, 'titulo', 'id') as $opcionId => $titulo): ?>
+            <option value="<?= e((string)$opcionId) ?>" <?= (int)$opcionId === $escenaId ? 'selected' : '' ?>><?= e($titulo) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </form>
+    </div>
   </div>
   <?php if ($puntos): ?>
     <h2>Puntos de interés</h2>
