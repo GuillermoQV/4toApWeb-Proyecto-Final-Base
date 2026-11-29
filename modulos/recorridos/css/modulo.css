@@ -54,3 +54,8 @@
   .rec-escena-nav form { width: 100%; order: 1; }
   .rec-filtro select, .rec-escena-nav select { width: 100%; }
 }
+
+.rec-filtro {
+    width: fit-content;
+    max-width: 100%;
+}

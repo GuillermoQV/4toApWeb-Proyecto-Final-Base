@@ -107,12 +107,6 @@
     --transicion: 150ms ease;
 }
 
-/* Áreas de conocimiento. Se aplican en <body>. */
-.area-tecnologia       { --area: #1D4ED8; --area-suave: #E8EEFD; }
-.area-salud            { --area: #0F766E; --area-suave: #E3F4F2; }
-.area-administrativa   { --area: #6D28D9; --area-suave: #F0E9FD; }
-.area-servicios        { --area: #B4530A; --area-suave: #FDF1E4; }
-.area-agroindustrial   { --area: #15803D; --area-suave: #E8F6EC; }
 
 
 /* 2. REINICIO Y BASE ======================================================== */
