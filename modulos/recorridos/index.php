@@ -21,7 +21,7 @@ rec_cabecera('Recorridos virtuales');
 <?php elseif (!$recorridos): ?>
   <p class="vacio">Todavía no hay recorridos publicados para esta selección.</p>
 <?php endif; ?>
-<div class="rejilla">
+<div class="rejilla rec-listado-publico">
   <?php foreach ($recorridos as $fila): ?>
     <article class="tarjeta tarjeta__cuerpo rec-tarjeta">
       <p class="leyenda"><?= e($fila['carrera']) ?></p>

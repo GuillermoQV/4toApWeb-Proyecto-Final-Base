@@ -17,10 +17,10 @@ if (isset($_GET['escena'])) {
     }
 }
 $escena = $escenas[$posicion] ?? null;
-rec_cabecera($escena['titulo'] ?? $recorrido['titulo'], $recorrido['area'], 'escenas');
+rec_cabecera($recorrido['carrera'], $recorrido['area'], 'escenas');
 ?>
 <p><a href="index.php">Inicio de recorridos</a></p>
-<p class="leyenda"><?= e($recorrido['titulo']) ?> · <?= e($recorrido['carrera']) ?></p>
+<h2 class="rec-titulo-recorrido"><?= e($recorrido['titulo']) ?></h2>
 <?php if (!$escena): ?>
   <p class="vacio">Este recorrido todavía no tiene escenas disponibles.</p>
 <?php else: ?>
@@ -28,70 +28,93 @@ rec_cabecera($escena['titulo'] ?? $recorrido['titulo'], $recorrido['area'], 'esc
   $escenaId = (int)$escena['id'];
   $archivos = rec_archivos_por_punto($escenaId);
   $puntos = rec_puntos($escenaId);
+
+  // El grupo 0 es la escena completa; después se agregan los medios de cada punto.
+  $gruposVisor = [[
+      'id' => '0',
+      'titulo' => $escena['titulo'],
+      'medios' => $archivos[0] ?? [],
+      'vacio' => 'Esta escena todavía no tiene archivos.',
+  ]];
+  foreach ($puntos as $punto) {
+      $puntoId = (int)$punto['id'];
+      $gruposVisor[] = [
+          'id' => (string)$puntoId,
+          'titulo' => $punto['titulo'],
+          'medios' => $archivos[$puntoId] ?? [],
+          'vacio' => 'Este punto de interés todavía no tiene archivos.',
+      ];
+  }
+  $indiceMedio = 0;
+  foreach ($gruposVisor as &$grupo) {
+      $grupo['inicio'] = $indiceMedio;
+      $grupo['cantidad'] = max(1, count($grupo['medios']));
+      $indiceMedio += $grupo['cantidad'];
+  }
+  unset($grupo);
   ?>
-  <p><?= e($escena['descripcion']) ?></p>
-  <nav class="rec-escena-nav" aria-label="Escenas del recorrido">
+  <nav class="rec-escena-nav" aria-label="Navegación de escenas">
     <div class="rec-escena-flechas">
       <?php rec_enlace_escena($escenas[$posicion - 1] ?? null, $id, 'Anterior'); ?>
       <?php rec_enlace_escena($escenas[$posicion + 1] ?? null, $id, 'Siguiente'); ?>
-      <span class="rec-escena-contador">Escena <?= $posicion + 1 ?> de <?= count($escenas) ?></span>
+      <strong class="rec-escena-nombre"><?= e($escena['titulo']) ?></strong>
     </div>
-    <form class="rec-escena-ir" method="get" action="ver.php#escenas">
-      <input type="hidden" name="id" value="<?= $id ?>">
-      <input type="hidden" name="escena" value="<?= $escenaId ?>">
-      <button class="boton boton--primario" type="submit">Ir</button>
-    </form>
   </nav>
+
   <div class="panel rec-reproductor">
     <div class="rec-reproductor__contenido">
       <div class="rec-reproductor__medio">
-        <?php if (empty($archivos[0])): ?><p>Esta escena todavía no tiene medios principales.</p><?php endif; ?>
-        <?php foreach ($archivos[0] ?? [] as $medio) {
-            rec_mostrar_medio($medio, $escena['titulo']);
-        } ?>
-      </div>
-      <form class="rec-escena-selector" method="get" action="ver.php#escenas">
-        <input type="hidden" name="id" value="<?= $id ?>">
-        <label class="campo__etiqueta" for="escena-en-imagen">Ir a escena</label>
-        <select class="campo__control" id="escena-en-imagen" name="escena" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
-          <?php foreach (array_column($escenas, 'titulo', 'id') as $opcionId => $titulo): ?>
-            <option value="<?= e((string)$opcionId) ?>" <?= (int)$opcionId === $escenaId ? 'selected' : '' ?>><?= e($titulo) ?></option>
-          <?php endforeach; ?>
-        </select>
-      </form>
-    </div>
-  </div>
-  <?php if ($puntos): ?>
-    <h2>Puntos de interés</h2>
-    <div class="fila">
-      <?php foreach ($puntos as $i => $punto): ?>
-        <?php
-        $clave = 'punto-' . (int)$punto['id'];
-        $medios = $archivos[$punto['id']] ?? [];
-        ?>
-        <button class="boton boton--secundario" type="button" data-abrir="<?= e($clave) ?>" aria-haspopup="dialog"><?= $i + 1 ?>. <?= e($punto['titulo']) ?></button>
-        <dialog class="panel rec-dialogo" id="<?= e($clave) ?>" aria-labelledby="<?= e($clave . '-titulo') ?>">
-          <div class="fila fila--separada">
-            <h2 id="<?= e($clave . '-titulo') ?>"><?= e($punto['titulo']) ?></h2>
-            <form method="dialog"><button class="boton boton--secundario" autofocus>Cerrar</button></form>
-          </div>
-          <p><?= e($punto['descripcion']) ?></p>
-          <div class="rec-carrusel">
-            <?php foreach ($medios as $medio): ?>
-              <div><?php rec_mostrar_medio($medio, $punto['titulo']); ?></div>
+        <div class="rec-visor-escena" id="rec-visor-escena" data-grupo-actual="0">
+          <div class="rec-visor-escena__pista" id="rec-visor-pista">
+            <?php foreach ($gruposVisor as $grupo): ?>
+              <?php if ($grupo['medios']): ?>
+                <?php foreach ($grupo['medios'] as $medio): ?>
+                  <div class="rec-visor-escena__archivo" data-grupo="<?= e($grupo['id']) ?>" <?= $grupo['id'] !== '0' ? 'hidden' : '' ?>>
+                    <?php rec_mostrar_medio($medio, $grupo['titulo']); ?>
+                  </div>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <div class="rec-visor-escena__archivo rec-visor-escena__vacio" data-grupo="<?= e($grupo['id']) ?>" aria-label="Sin archivos" <?= $grupo['id'] !== '0' ? 'hidden' : '' ?>></div>
+              <?php endif; ?>
             <?php endforeach; ?>
           </div>
-          <?php if (count($medios) > 1): ?>
-            <div class="fila" aria-label="Archivos del punto">
-              <button class="boton boton--secundario" type="button" data-paso="-1">Anterior</button>
-              <span data-contador aria-live="polite"></span>
-              <button class="boton boton--secundario" type="button" data-paso="1">Siguiente</button>
-            </div>
-          <?php endif; ?>
-        </dialog>
-      <?php endforeach; ?>
+          <div class="rec-visor-escena__controles" id="rec-visor-controles" hidden>
+            <button class="rec-visor-escena__flecha" type="button" data-archivo-paso="-1" aria-label="Archivo anterior">‹</button>
+            <button class="rec-visor-escena__flecha" type="button" data-archivo-paso="1" aria-label="Archivo siguiente">›</button>
+          </div>
+          <div class="rec-visor-escena__puntos" id="rec-visor-puntos" aria-label="Posición del carrusel" hidden></div>
+        </div>
+      </div>
+
+      <div class="rec-escena-selector">
+        <div class="rec-escena-selector__campo">
+          <label class="campo__etiqueta" for="escena-en-imagen">Escena</label>
+          <form method="get" action="ver.php#escenas">
+            <input type="hidden" name="id" value="<?= $id ?>">
+            <select class="campo__control" id="escena-en-imagen" name="escena"
+                    onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
+              <?php foreach ($escenas as $indice => $opcionEscena): ?>
+                <option value="<?= (int)$opcionEscena['id'] ?>" <?= (int)$opcionEscena['id'] === $escenaId ? 'selected' : '' ?>>
+                  <?= e(($indice + 1) . ' de ' . count($escenas) . ' · ' . $opcionEscena['titulo']) ?>
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </form>
+        </div>
+        <div class="rec-punto-selector">
+          <label class="campo__etiqueta" for="punto-interes-selector">Punto de interés</label>
+          <select class="campo__control" id="punto-interes-selector">
+            <option value="" data-inicio="0" data-cantidad="<?= $gruposVisor[0]['cantidad'] ?>">Escena completa</option>
+            <?php foreach (array_slice($gruposVisor, 1) as $grupo): ?>
+              <option value="<?= e($grupo['id']) ?>" data-inicio="<?= $grupo['inicio'] ?>" data-cantidad="<?= $grupo['cantidad'] ?>">
+                <?= e($grupo['titulo']) ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+      </div>
     </div>
-  <?php endif; ?>
+  </div>
 <?php endif; ?>
 <?php require __DIR__ . '/includes/visor.php'; ?>
 <script src="js/galeria.js" defer></script>
