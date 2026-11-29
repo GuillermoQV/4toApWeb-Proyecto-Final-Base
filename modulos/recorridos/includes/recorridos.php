@@ -76,7 +76,11 @@ function rec_recorrido_admin(?int $id, bool $bloquear = false): array
         }
         no_encontrado('Recorrido no encontrado.');
     }
-    requerir_carrera((int)$recorrido['carrera_id']);
+    if ($recorrido['carrera_id'] === null) {
+        requerir_rol('coordinacion');
+    } else {
+        requerir_carrera((int)$recorrido['carrera_id']);
+    }
     return $recorrido;
 }
 

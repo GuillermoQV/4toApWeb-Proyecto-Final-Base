@@ -7,14 +7,39 @@ require_once __DIR__ . '/../includes/recorridos.php';
 $coordinacion = rol() === 'coordinacion';
 $carreraId = carrera_del_usuario();
 $puedeCrear = $coordinacion || $carreraId !== null;
-[$recorridos, $pagina, $paginas] = rec_paginar($puedeCrear ? rec_listado($coordinacion ? null : $carreraId, false) : []);
+$opciones = ['' => 'Todas'];
+if ($coordinacion) {
+    $opciones['general'] = 'General';
+}
+if ($puedeCrear) {
+    $sql = 'SELECT id, nombre FROM carreras';
+    $valores = [];
+    if (!$coordinacion) {
+        $sql .= ' WHERE id = ?';
+        $valores[] = $carreraId;
+    }
+    $carreras = rec_consulta($sql . ' ORDER BY nombre', $valores)->fetchAll();
+    $opciones += array_column($carreras, 'nombre', 'id');
+}
+
+$filtro = $_GET['carrera'] ?? '';
+$categoria = $filtro === 'general' ? 'general' : rec_id($filtro);
+$valido = $filtro === '' || ($categoria !== null && isset($opciones[$categoria]));
+[$recorridos, $pagina, $paginas] = rec_paginar(
+    $puedeCrear && $valido ? rec_listado($coordinacion ? $categoria : $carreraId, false) : []
+);
 rec_cabecera('Administrar recorridos');
 ?>
 <p><a href="<?= e(RUTA_BASE . '/panel.php') ?>">Volver al panel</a></p>
 <?php if ($puedeCrear): ?>
   <p><a class="boton boton--primario" href="editar.php">Nuevo recorrido</a></p>
+  <?php rec_filtro_categorias($opciones, $categoria); ?>
 <?php endif; ?>
-<?php if (!$recorridos): ?><p class="vacio">Todavía no hay recorridos en tu panel.</p><?php endif; ?>
+<?php if (!$valido): ?>
+  <p class="alerta alerta--error" role="alert">Selecciona una opción del listado.</p>
+<?php elseif (!$recorridos): ?>
+  <p class="vacio"><?= $categoria === null ? 'Todavía no hay recorridos en tu panel.' : 'No hay recorridos para esta selección.' ?></p>
+<?php endif; ?>
 <div class="rejilla">
   <?php foreach ($recorridos as $fila): ?>
     <?php $id = (int)$fila['id']; ?>
@@ -41,5 +66,5 @@ rec_cabecera('Administrar recorridos');
     </article>
   <?php endforeach; ?>
 </div>
-<?php rec_paginador($pagina, $paginas); ?>
+<?php rec_paginador($pagina, $paginas, $categoria); ?>
 <?php rec_pie(); ?>

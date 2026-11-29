@@ -14,14 +14,14 @@ if (!in_array($metodo, ['GET', 'HEAD'], true)) {
 $medio = rec_consulta(
     'SELECT m.tipo, m.nombre_archivo, r.estado, r.carrera_id, c.activa
      FROM rec_medios m JOIN rec_escenas e ON e.id = m.escena_id
-     JOIN rec_recorridos r ON r.id = e.recorrido_id JOIN carreras c ON c.id = r.carrera_id WHERE m.id = ?',
+     JOIN rec_recorridos r ON r.id = e.recorrido_id LEFT JOIN carreras c ON c.id = r.carrera_id WHERE m.id = ?',
     [rec_id($_GET['id'] ?? null)]
 )->fetch();
 if (!$medio) {
     no_encontrado('Medio no disponible.');
 }
-$publico = $medio['estado'] === 'publicado' && (int)$medio['activa'] === 1;
-$editor = rol() === 'editor' && carrera_del_usuario() === (int)$medio['carrera_id'];
+$publico = $medio['estado'] === 'publicado' && ($medio['carrera_id'] === null || (int)$medio['activa'] === 1);
+$editor = rol() === 'editor' && $medio['carrera_id'] !== null && carrera_del_usuario() === (int)$medio['carrera_id'];
 if (!$publico && !$editor && rol() !== 'coordinacion') {
     no_encontrado('Medio no disponible.');
 }
