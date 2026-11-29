@@ -282,3 +282,33 @@
   margin-top: auto;
   align-self: flex-start;
 }
+
+
+/* Ajustes exclusivos del visor de medios */
+.rec-visor__marco {
+  overflow: hidden;
+}
+
+.rec-visor__marco > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  transition: transform .18s ease;
+}
+
+.rec-visor__cerrar {
+  color: #b91c1c;
+  background: #fff;
+  border: 1px solid #b91c1c;
+}
+
+.rec-visor__cerrar:hover,
+.rec-visor__cerrar:focus-visible {
+  color: #991b1b;
+  background: #fff7f7;
+  border-color: #991b1b;
+}
