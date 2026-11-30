@@ -2,10 +2,10 @@
 USE explorador_vocacional;
 SET NAMES utf8mb4;
 
--- Una carrera puede ofrecer varios recorridos.
+-- NULL identifica un recorrido general de la universidad.
 CREATE TABLE IF NOT EXISTS rec_recorridos (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    carrera_id INT UNSIGNED NOT NULL,
+    carrera_id INT UNSIGNED NULL,
     titulo VARCHAR(160) NOT NULL,
     descripcion TEXT NOT NULL,
     estado ENUM('borrador', 'publicado', 'archivado') NOT NULL DEFAULT 'borrador',

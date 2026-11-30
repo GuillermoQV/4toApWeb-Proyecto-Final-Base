@@ -29,8 +29,18 @@ function rec_campos_texto(string $titulo, string $descripcion): void
     <?php
 }
 
+function rec_filtro_categorias(array $opciones, int|string|null $categoria): void
+{
+    ?>
+    <form class="panel fila rec-filtro" method="get">
+      <?php rec_selector('carrera', 'Carrera o área', $opciones, $categoria); ?>
+      <button class="boton boton--primario">Filtrar</button>
+    </form>
+    <?php
+}
+
 // Una opción tiene un id y el nombre que se muestra.
-function rec_selector(string $campo, string $etiqueta, array $opciones, ?int $actual = null, bool $obligatorio = false): void
+function rec_selector(string $campo, string $etiqueta, array $opciones, int|string|null $actual = null, bool $obligatorio = false): void
 {
     ?>
     <label class="campo__etiqueta" for="<?= e($campo) ?>"><?= e($etiqueta) ?></label>

@@ -9,7 +9,7 @@ function rec_paginar(array $filas): array
     return [array_slice($filas, ($pagina - 1) * 9, 9), $pagina, $paginas];
 }
 
-function rec_paginador(int $pagina, int $paginas, ?int $carreraId = null): void
+function rec_paginador(int $pagina, int $paginas, int|string|null $categoria = null): void
 {
     if ($paginas < 2) {
         return;
@@ -17,7 +17,7 @@ function rec_paginador(int $pagina, int $paginas, ?int $carreraId = null): void
     ?>
     <nav class="fila rec-paginas" aria-label="Páginas de recorridos">
       <?php for ($i = 1; $i <= $paginas; $i++): ?>
-        <a class="boton boton--secundario" href="?<?= e(http_build_query(['pagina' => $i, 'carrera' => $carreraId])) ?>"
+        <a class="boton boton--secundario" href="?<?= e(http_build_query(['pagina' => $i, 'carrera' => $categoria])) ?>"
            aria-label="Página <?= $i ?>" <?= $pagina === $i ? 'aria-current="page"' : '' ?>><?= $i ?></a>
       <?php endfor; ?>
     </nav>

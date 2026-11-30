@@ -1,23 +1,29 @@
 <?php
 declare(strict_types=1);
 
-function rec_listado(?int $carreraId, bool $soloPublicados = true): array
+function rec_listado(int|string|null $categoria, bool $soloPublicados = true): array
 {
-    $sql = 'SELECT r.*, c.nombre AS carrera FROM rec_recorridos r JOIN carreras c ON c.id = r.carrera_id WHERE 1 = 1';
+    $sql = "SELECT r.*, COALESCE(c.nombre, 'General') AS carrera
+            FROM rec_recorridos r LEFT JOIN carreras c ON c.id = r.carrera_id WHERE 1 = 1";
+    $valores = [];
     if ($soloPublicados) {
-        $sql .= " AND r.estado = 'publicado' AND c.activa = 1";
+        $sql .= " AND r.estado = 'publicado' AND (r.carrera_id IS NULL OR c.activa = 1)";
     }
-    if ($carreraId !== null) {
+    if ($categoria === 'general') {
+        $sql .= ' AND r.carrera_id IS NULL';
+    } elseif ($categoria !== null) {
         $sql .= ' AND r.carrera_id = ?';
+        $valores[] = $categoria;
     }
-    return rec_consulta($sql . ' ORDER BY c.nombre, r.titulo, r.id', $carreraId === null ? [] : [$carreraId])->fetchAll();
+    return rec_consulta($sql . ' ORDER BY carrera, r.titulo, r.id', $valores)->fetchAll();
 }
 
 function rec_recorrido_publico(?int $id): array
 {
     $fila = rec_consulta(
-        "SELECT r.*, c.nombre AS carrera, c.area FROM rec_recorridos r JOIN carreras c ON c.id = r.carrera_id
-         WHERE r.id = ? AND r.estado = 'publicado' AND c.activa = 1", [$id]
+        "SELECT r.*, COALESCE(c.nombre, 'General') AS carrera, COALESCE(c.area, '') AS area
+         FROM rec_recorridos r LEFT JOIN carreras c ON c.id = r.carrera_id
+         WHERE r.id = ? AND r.estado = 'publicado' AND (r.carrera_id IS NULL OR c.activa = 1)", [$id]
     )->fetch();
     if (!$fila) {
         no_encontrado('Recorrido no disponible.');
