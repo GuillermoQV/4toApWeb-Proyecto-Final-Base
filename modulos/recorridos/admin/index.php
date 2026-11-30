@@ -30,6 +30,7 @@ $valido = $filtro === '' || ($categoria !== null && isset($opciones[$categoria])
 );
 rec_cabecera('Administrar recorridos');
 ?>
+<link rel="stylesheet" href="<?= e(RUTA_BASE . '/modulos/recorridos/css/admin-tabla.css') ?>">
 <p><a href="<?= e(RUTA_BASE . '/panel.php') ?>">Volver al panel</a></p>
 <?php if ($puedeCrear): ?>
   <p><a class="boton boton--primario" href="editar.php">Nuevo recorrido</a></p>
@@ -40,31 +41,3 @@ rec_cabecera('Administrar recorridos');
 <?php elseif (!$recorridos): ?>
   <p class="vacio"><?= $categoria === null ? 'Todavía no hay recorridos en tu panel.' : 'No hay recorridos para esta selección.' ?></p>
 <?php endif; ?>
-<div class="rejilla">
-  <?php foreach ($recorridos as $fila): ?>
-    <?php $id = (int)$fila['id']; ?>
-    <article class="tarjeta tarjeta__cuerpo rec-tarjeta rec-admin-tarjeta">
-      <h2 class="tarjeta__titulo"><?= e($fila['titulo']) ?></h2>
-      <p><?= e($fila['carrera']) ?> · <strong><?= e(ucfirst($fila['estado'])) ?></strong></p>
-      <ul>
-        <li><a href="editar.php?id=<?= $id ?>">Editar recorrido</a></li>
-        <li><a href="escenas.php?recorrido_id=<?= $id ?>">Administrar escenas</a></li>
-        <?php if ($fila['estado'] === 'publicado'): ?>
-          <li><a href="../ver.php?id=<?= $id ?>">Ver recorrido público</a></li>
-        <?php else: ?>
-          <li><a href="eliminar.php?id=<?= $id ?>">Eliminar recorrido</a></li>
-        <?php endif; ?>
-      </ul>
-      <?php if ($coordinacion): ?>
-        <?php $accion = ['borrador' => 'Publicar', 'publicado' => 'Archivar', 'archivado' => 'Desarchivar'][$fila['estado']]; ?>
-        <form method="post" action="estado.php">
-          <?= campo_token() ?>
-          <input type="hidden" name="id" value="<?= $id ?>">
-          <button class="boton boton--primario" name="accion" value="<?= e(strtolower($accion)) ?>"><?= e($accion) ?></button>
-        </form>
-      <?php endif; ?>
-    </article>
-  <?php endforeach; ?>
-</div>
-<?php rec_paginador($pagina, $paginas, $categoria); ?>
-<?php rec_pie(); ?>

@@ -9,8 +9,8 @@ let nivel = 0;
 function ajustarImagen() {
   const imagen = marco.querySelector('img');
   if (!visor.open || !imagen?.naturalWidth) return;
-  const ajuste = Math.min(marco.clientWidth / imagen.naturalWidth, marco.clientHeight / imagen.naturalHeight);
-  imagen.style.width = `${imagen.naturalWidth * ajuste * niveles[nivel]}px`;
+  // La imagen siempre cubre todo el marco; el zoom solo amplía desde el centro.
+  imagen.style.transform = `scale(${niveles[nivel]})`;
   zoom.querySelector('output').textContent = `${niveles[nivel] * 100} %`;
   menos.disabled = nivel === 0;
   mas.disabled = nivel === niveles.length - 1;

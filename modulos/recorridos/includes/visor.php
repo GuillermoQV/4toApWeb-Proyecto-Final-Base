@@ -5,7 +5,7 @@
       <output aria-live="polite">100 %</output>
       <button class="boton boton--secundario" type="button" data-zoom="1" aria-label="Ampliar imagen">+</button>
     </div>
-    <form method="dialog"><button class="boton boton--secundario" autofocus>Cerrar</button></form>
+    <form method="dialog"><button class="boton boton--secundario rec-visor__cerrar" autofocus>Cerrar</button></form>
   </div>
   <div class="rec-visor__marco"></div>
 </dialog>
