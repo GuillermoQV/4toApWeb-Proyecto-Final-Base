@@ -1,0 +1,58 @@
+/* Estilos aislados de la administración de medios. */
+.rec-medios-cargar { margin-block: 1rem 1.4rem; }
+.rec-medios-formulario {
+  box-sizing: border-box;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #d8dee8;
+  border-radius: .75rem;
+  background: #fff;
+}
+.rec-medios-formulario[hidden] { display: none !important; }
+.rec-medios-formulario__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+  margin-top: .5rem;
+}
+.rec-medios-tabla-contenedor {
+  width: 100%;
+  margin-block: 1rem;
+  overflow-x: auto;
+  border: 1px solid #d8dee8;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 7%);
+}
+.rec-medios-tabla {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #263449;
+  text-align: left;
+}
+.rec-medios-tabla th,
+.rec-medios-tabla td {
+  padding: .8rem .9rem;
+  border-bottom: 1px solid #e5e9f0;
+  vertical-align: middle;
+}
+.rec-medios-tabla thead th {
+  background: #f3f6fb;
+  color: #24344d;
+  font-size: .88rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rec-medios-tabla tbody tr:last-child td { border-bottom: 0; }
+.rec-medios-tabla tbody tr:hover { background: #f8faff; }
+.rec-medios-tipo { font-weight: 700; }
+.rec-medios-eliminar-form { display: inline-flex; margin: 0; }
+.rec-medios-vacio { padding: 1.2rem !important; color: #64748b; text-align: center; }
+@media (max-width: 48rem) {
+  .rec-medios-tabla-contenedor { border-radius: .5rem; }
+  .rec-medios-tabla th,
+  .rec-medios-tabla td { padding: .65rem .6rem; }
+}

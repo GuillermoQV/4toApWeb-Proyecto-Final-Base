@@ -1,0 +1,84 @@
+/* Estilos aislados de la administración de puntos de interés. */
+.rec-puntos-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 1.25rem;
+  margin-block: 1rem 1.25rem;
+}
+.rec-puntos-contexto { margin: 0; color: #526176; }
+.rec-puntos-formulario { margin-block: 1.25rem 1.5rem; }
+.rec-puntos-formulario[hidden] { display: none; }
+.rec-puntos-formulario__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 42rem;
+  margin-bottom: .75rem;
+}
+.rec-puntos-formulario__encabezado h2 { margin: 0; }
+.rec-puntos-cerrar {
+  padding: .4rem .7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .45rem;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  cursor: pointer;
+}
+.rec-puntos-cerrar:hover { background: #f1f5f9; }
+.rec-puntos-titulo-lista { margin-block: 1.5rem .75rem; }
+.rec-puntos-tabla-contenedor {
+  width: 100%;
+  margin-block: .75rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid #d8dee8;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 7%);
+}
+.rec-puntos-tabla {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  color: #263449;
+  text-align: left;
+}
+.rec-puntos-tabla th,
+.rec-puntos-tabla td {
+  padding: .85rem .9rem;
+  border-bottom: 1px solid #e5e9f0;
+  vertical-align: middle;
+}
+.rec-puntos-tabla thead th {
+  background: #f3f6fb;
+  color: #24344d;
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rec-puntos-tabla tbody tr:last-child th,
+.rec-puntos-tabla tbody tr:last-child td { border-bottom: 0; }
+.rec-puntos-tabla tbody tr:hover { background: #f8faff; }
+.rec-puntos-nombre { min-width: 12rem; font-weight: 700; }
+.rec-puntos-descripcion { min-width: 15rem; overflow-wrap: anywhere; }
+.rec-puntos-acciones { min-width: 13rem; white-space: nowrap; }
+.rec-puntos-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  margin: .15rem .25rem .15rem 0;
+  padding: .45rem .7rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rec-puntos-form-eliminar { display: inline; margin: 0; }
+.rec-puntos-vacio { padding: 1.25rem !important; color: #64748b; text-align: center; }
+@media (max-width: 48rem) {
+  .rec-puntos-tabla-contenedor { border-radius: .5rem; }
+  .rec-puntos-tabla th,
+  .rec-puntos-tabla td { padding: .7rem; }
+}

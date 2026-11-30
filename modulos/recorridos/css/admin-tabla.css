@@ -1,0 +1,100 @@
+/* Estilos exclusivos de la tabla de administración de recorridos.
+   Se mantiene separado de modulo.css para no alterar el trabajo existente. */
+.rec-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  margin-block: 1.25rem;
+  border: 1px solid #d8dee8;
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 7%);
+}
+.rec-tabla-admin {
+  width: 100%;
+  min-width: 940px;
+  border-collapse: collapse;
+  color: #263449;
+  text-align: left;
+}
+.rec-tabla-admin th,
+.rec-tabla-admin td {
+  padding: .9rem .85rem;
+  border-bottom: 1px solid #e5e9f0;
+  vertical-align: middle;
+}
+.rec-tabla-admin thead th {
+  background: #f3f6fb;
+  color: #24344d;
+  font-size: .9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rec-tabla-admin tbody tr:last-child th,
+.rec-tabla-admin tbody tr:last-child td { border-bottom: 0; }
+.rec-tabla-admin tbody tr:hover { background: #f8faff; }
+.rec-tabla-admin .rec-tabla-titulo {
+  min-width: 11rem;
+  font-weight: 700;
+}
+.rec-tabla-admin .rec-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.55rem;
+  margin: 0;
+  padding: .55rem .8rem;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.rec-tabla-admin .rec-accion--escenas {
+  min-width: 10.5rem;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgb(20 40 80 / 16%);
+}
+.rec-estado {
+  display: inline-block;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #344256;
+  font-size: .85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rec-estado--publicado { background: #dcfce7; color: #166534; }
+.rec-estado--borrador { background: #fef3c7; color: #92400e; }
+.rec-estado--archivado { background: #e5e7eb; color: #374151; }
+
+/* Colores semánticos para las acciones de publicación, sin alterar
+   los botones de editar, escenas o vista pública. */
+.rec-tabla-admin .rec-accion-estado {
+  border: 1px solid transparent;
+  font-weight: 700;
+  transition: filter .15s ease, transform .15s ease;
+}
+.rec-tabla-admin .rec-accion-estado:hover { filter: brightness(.95); }
+.rec-tabla-admin .rec-accion-estado:active { transform: translateY(1px); }
+.rec-tabla-admin .rec-accion-estado--publicar {
+  background: #fff;
+  border-color: #15803d;
+  color: #15803d;
+}
+.rec-tabla-admin .rec-accion-estado--archivar {
+  background: #fff;
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+.rec-tabla-admin .rec-accion-estado--desarchivar {
+  background: #fff;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+.rec-form-estado { margin: 0; }
+.rec-no-disponible { display: block; margin-bottom: .35rem; color: #64748b; font-size: .85rem; }
+.rec-enlace-eliminar { display: inline-block; font-size: .85rem; }
+@media (max-width: 48rem) {
+  .rec-tabla-contenedor { border-radius: .5rem; }
+  .rec-tabla-admin th,
+  .rec-tabla-admin td { padding: .7rem; }
+}

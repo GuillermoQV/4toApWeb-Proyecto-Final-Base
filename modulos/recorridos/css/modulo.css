@@ -1,0 +1,285 @@
+/* Tarjetas: misma altura, separación constante y acciones alineadas abajo. */
+.rejilla { grid-auto-rows: 1fr; align-items: stretch; }
+.rejilla > .rec-tarjeta,
+.rejilla > .rec-admin-tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  gap: .75rem;
+}
+.rejilla > .rec-tarjeta > *,
+.rejilla > .rec-admin-tarjeta > * { margin-block: 0; }
+.rejilla > .rec-tarjeta > .boton,
+.rejilla > .rec-admin-tarjeta > form { margin-top: auto; }
+.rejilla > .rec-admin-tarjeta > ul { padding-left: 1.5rem; }
+.rejilla > .rec-admin-tarjeta > form { display: flex; align-items: flex-start; }
+
+
+.rec-pantalla { padding-top: 1rem; overflow-wrap: anywhere; }
+.rec-zoom[hidden] { display: none; }
+#escenas, [draggable="true"] { scroll-margin-top: 5rem; }
+[draggable="true"] { cursor: grab; }
+.rec-filtro, .rec-formulario, .rec-reproductor, .rec-paginas { margin-block: 1rem; }
+.rec-filtro select, .rec-escena-nav select { width: auto; max-width: 100%; }
+.rec-formulario {
+  display: grid;
+  gap: .5rem;
+  max-width: 42rem;
+}
+.rec-formulario button { justify-self: start; }
+.rec-posicion { max-width: 5rem; }
+.rec-paginas [aria-current="page"] { background: var(--marca-100); }
+
+.rec-reproductor { display: block; width: 100%; }
+.rec-reproductor__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+}
+.rec-reproductor__medio {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.rec-reproductor__medio > * { max-width: 100%; }
+.rec-reproductor__medio .rec-imagen { width: 100%; }
+.rec-reproductor__medio .rec-imagen img,
+.rec-reproductor__medio video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 65vh;
+  margin-inline: auto;
+}
+.rec-escena-selector {
+  flex: 0 0 min(15rem, 30%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .65rem;
+  margin: 0;
+}
+.rec-escena-selector .campo__etiqueta { margin: 0; }
+.rec-escena-selector .campo__control { width: 100%; max-width: 100%; }
+.rec-imagen { display: block; max-width: 100%; }
+.rec-imagen img, .rec-reproductor video, .rec-carrusel video {
+  max-height: 60vh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+.rec-pantalla audio { max-width: 100%; }
+
+.rec-dialogo {
+  width: min(92vw, 48rem);
+  max-height: 90vh;
+  color: var(--texto);
+}
+.rec-dialogo::backdrop { background: rgb(9 17 30 / 75%); }
+.rec-dialogo h2 { margin: 0; }
+
+/* Cada archivo ocupa todo el ancho. CSS permite deslizarlo con el dedo. */
+.rec-carrusel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.rec-carrusel > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.rec-carrusel + .fila { margin-top: .75rem; }
+.rec-visor { width: min(94vw, 72rem); height: 88vh; }
+.rec-visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .75rem; }
+.rec-visor__marco { overflow: auto; background: #0d1625; }
+.rec-visor__marco > * { display: block; margin-inline: auto; }
+.rec-visor__marco img { max-width: none; height: auto; }
+.rec-visor__marco video { width: 100%; height: 100%; object-fit: contain; }
+
+.rec-menu { display: none; }
+@media (max-width: 64rem) {
+  .encabezado__barra { flex-wrap: wrap; }
+  .encabezado__barra > nav { width: 100%; }
+  .rec-menu { display: inline-flex; }
+  .rec-menu[aria-expanded="false"] + nav { display: none; }
+  .menu__lista { position: static; min-width: 0; }
+}
+@media (max-width: 36rem) {
+  .rec-escena-nav { align-items: stretch; }
+  .rec-escena-flechas { order: 0; }
+  .rec-escena-ir { order: 1; width: 100%; flex-wrap: wrap; }
+  .rec-filtro select { width: 100%; }
+  .rec-reproductor__contenido { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .rec-escena-selector { flex: 1 1 auto; width: 100%; }
+  .rec-reproductor__medio video,
+  .rec-reproductor__medio .rec-imagen img { max-height: 55vh; }
+}
+
+/* Navegación de escenas: flechas y contador a la izquierda; selector a la derecha. */
+.rec-escena-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-block: 1.25rem;
+}
+.rec-escena-flechas {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.rec-escena-contador {
+  margin-left: .5rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.rec-escena-ir {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+}
+@media (max-width: 36rem) {
+  .rec-escena-nav { align-items: flex-start; gap: 1rem; }
+  .rec-escena-flechas { gap: .5rem; }
+  .rec-escena-contador { margin-left: .25rem; }
+  .rec-escena-ir { width: 100%; flex-wrap: wrap; }
+}
+
+/* Selector de puntos debajo del selector de escenas. */
+.rec-punto-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .55rem;
+  margin-top: .85rem;
+}
+
+/* Visor fijo del recorrido: los medios cambian dentro del mismo marco. */
+.rec-visor-escena {
+  position: relative;
+  width: 100%;
+  height: clamp(20rem, 62vh, 42rem);
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  touch-action: pan-y;
+}
+.rec-visor-escena__pista {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform .32s ease;
+  will-change: transform;
+}
+.rec-visor-escena__pista.sin-transicion { transition: none; }
+.rec-visor-escena__archivo {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.rec-visor-escena__archivo[hidden] { display: none; }
+.rec-visor-escena__archivo > a,
+.rec-visor-escena__archivo > video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+.rec-visor-escena__archivo img,
+.rec-visor-escena__archivo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.rec-visor-escena__archivo img { object-fit: cover; }
+.rec-visor-escena__archivo audio { width: min(100%, 32rem); }
+.rec-visor-escena__vacio { background: #fff; }
+.rec-titulo-recorrido { margin-block: 1rem; }
+.rec-visor-escena__controles[hidden],
+.rec-visor-escena__puntos[hidden] { display: none; }
+.rec-visor-escena__controles {
+  position: absolute;
+  inset: 50% .65rem auto;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.rec-visor-escena__flecha {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  color: white;
+  background: rgb(9 17 30 / 68%);
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.rec-visor-escena__puntos {
+  position: absolute;
+  inset: auto 0 .75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
+}
+.rec-visor-escena__punto {
+  width: .55rem;
+  height: .55rem;
+  padding: 0;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 45%);
+  cursor: pointer;
+}
+.rec-visor-escena__punto.activo { background: white; }
+.rec-escena-nombre { margin-left: .25rem; }
+.rec-escena-selector__campo { display: flex; flex-direction: column; gap: .55rem; }
+.rec-escena-selector__campo form { display: block; margin: 0; }
+
+@media (max-width: 36rem) {
+  .rec-visor-escena { height: clamp(17rem, 54vh, 32rem); }
+  .rec-visor-escena__archivo { padding: 0; }
+  .rec-visor-escena__flecha { width: 2rem; height: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-visor-escena__pista { transition: none; }
+}
+
+
+/* Listado público: tarjetas parejas y botones Abrir recorrido alineados. */
+.rec-listado-publico {
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+.rec-listado-publico > .rec-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 100%;
+}
+.rec-listado-publico > .rec-tarjeta > .boton {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
