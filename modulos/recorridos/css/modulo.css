@@ -17,6 +17,48 @@
 
 
 .rec-pantalla { padding-top: 1rem; overflow-wrap: anywhere; }
+.rec-pantalla select.campo__control {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+/* Barra de desplazamiento con los colores del módulo. */
+@media (forced-colors: none) {
+  html:has(.rec-pantalla) { scrollbar-color: #315db8 #edf3ff; }
+  @supports selector(::-webkit-scrollbar) {
+    html:has(.rec-pantalla) { scrollbar-color: auto; }
+    html:has(.rec-pantalla)::-webkit-scrollbar,
+    html:has(.rec-pantalla) ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+      background: #edf3ff;
+    }
+    html:has(.rec-pantalla)::-webkit-scrollbar-thumb,
+    html:has(.rec-pantalla) ::-webkit-scrollbar-thumb {
+      border: 2px solid #edf3ff;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #416fc2, #20438f);
+    }
+    html:has(.rec-pantalla)::-webkit-scrollbar-thumb:hover,
+    html:has(.rec-pantalla) ::-webkit-scrollbar-thumb:hover { background: #244c9a; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rec-pantalla :is(.boton, .rec-escenas-flecha, .rec-visor-escena__flecha) {
+    transition: scale 180ms ease, background-color 180ms ease, border-color 180ms ease, filter 180ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .rec-pantalla :is(.boton, .rec-escenas-flecha, .rec-visor-escena__flecha):hover:not(:disabled, [aria-disabled="true"]) {
+      scale: 1.04;
+    }
+  }
+  .rec-pantalla :is(.boton, .rec-escenas-flecha, .rec-visor-escena__flecha):active:not(:disabled, [aria-disabled="true"]) {
+    scale: .97;
+  }
+}
+
 .rec-zoom[hidden] { display: none; }
 #escenas, [draggable="true"] { scroll-margin-top: 5rem; }
 [draggable="true"] { cursor: grab; }
@@ -117,9 +159,10 @@
 }
 .rec-escena-flechas {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
   gap: .75rem;
-  flex-wrap: wrap;
 }
 .rec-escena-contador {
   margin-left: .5rem;
@@ -243,7 +286,12 @@
   cursor: pointer;
 }
 .rec-visor-escena__punto.activo { background: white; }
-.rec-escena-nombre { margin-left: .25rem; }
+.rec-titulo-recorrido, .rec-escena-nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rec-escena-nombre { flex: 1; min-width: 0; margin-left: .25rem; }
 .rec-escena-selector__campo { display: flex; flex-direction: column; gap: .55rem; }
 .rec-escena-selector__campo form { display: block; margin: 0; }
 

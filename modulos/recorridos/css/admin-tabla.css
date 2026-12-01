@@ -71,10 +71,8 @@
 .rec-tabla-admin .rec-accion-estado {
   border: 1px solid transparent;
   font-weight: 700;
-  transition: filter .15s ease, transform .15s ease;
 }
 .rec-tabla-admin .rec-accion-estado:hover { filter: brightness(.95); }
-.rec-tabla-admin .rec-accion-estado:active { transform: translateY(1px); }
 .rec-tabla-admin .rec-accion-estado--publicar {
   background: #fff;
   border-color: #15803d;

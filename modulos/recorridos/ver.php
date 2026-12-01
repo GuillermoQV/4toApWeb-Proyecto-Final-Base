@@ -20,7 +20,7 @@ $escena = $escenas[$posicion] ?? null;
 rec_cabecera($recorrido['carrera'], $recorrido['area'], 'escenas');
 ?>
 <p><a href="index.php">Inicio de recorridos</a></p>
-<h2 class="rec-titulo-recorrido"><?= e($recorrido['titulo']) ?></h2>
+<h2 class="rec-titulo-recorrido" title="<?= e($recorrido['titulo']) ?>"><?= e($recorrido['titulo']) ?></h2>
 <?php if (!$escena): ?>
   <p class="vacio">Este recorrido todavía no tiene escenas disponibles.</p>
 <?php else: ?>
@@ -57,7 +57,7 @@ rec_cabecera($recorrido['carrera'], $recorrido['area'], 'escenas');
     <div class="rec-escena-flechas">
       <?php rec_enlace_escena($escenas[$posicion - 1] ?? null, $id, 'Anterior'); ?>
       <?php rec_enlace_escena($escenas[$posicion + 1] ?? null, $id, 'Siguiente'); ?>
-      <strong class="rec-escena-nombre"><?= e($escena['titulo']) ?></strong>
+      <strong class="rec-escena-nombre" title="<?= e($escena['titulo']) ?>"><?= e($escena['titulo']) ?></strong>
     </div>
   </nav>
 
