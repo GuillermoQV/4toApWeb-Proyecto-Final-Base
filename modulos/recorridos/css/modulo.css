@@ -33,31 +33,13 @@
 
 .rec-reproductor { display: block; width: 100%; }
 .rec-reproductor__contenido {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  width: 100%;
-}
-.rec-reproductor__medio {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.rec-reproductor__medio > * { max-width: 100%; }
-.rec-reproductor__medio .rec-imagen { width: 100%; }
-.rec-reproductor__medio .rec-imagen img,
-.rec-reproductor__medio video {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 65vh;
-  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
 }
 .rec-escena-selector {
-  flex: 0 0 min(15rem, 30%);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -67,7 +49,7 @@
 .rec-escena-selector .campo__etiqueta { margin: 0; }
 .rec-escena-selector .campo__control { width: 100%; max-width: 100%; }
 .rec-imagen { display: block; max-width: 100%; }
-.rec-imagen img, .rec-reproductor video, .rec-carrusel video {
+.rec-carrusel video {
   max-height: 60vh;
   margin-inline: auto;
   object-fit: contain;
@@ -86,10 +68,22 @@
 .rec-carrusel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
 .rec-carrusel > div { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .rec-carrusel + .fila { margin-top: .75rem; }
-.rec-visor { width: min(94vw, 72rem); height: 88vh; }
-.rec-visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .75rem; }
-.rec-visor__marco { overflow: auto; background: #0d1625; }
-.rec-visor__marco > * { display: block; margin-inline: auto; }
+.rec-visor {
+  width: min(calc(100% - 1rem), 72rem);
+  max-width: none;
+  height: 88vh;
+  height: 88dvh;
+  max-height: none;
+  padding: clamp(.5rem, 2vw, 1.25rem);
+}
+.rec-visor[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .75rem;
+}
+.rec-visor__marco { display: flex; overflow: auto; background: #0d1625; }
+.rec-visor__marco > * { flex: none; display: block; margin: auto; }
 .rec-visor__marco img { max-width: none; height: auto; }
 .rec-visor__marco video { width: 100%; height: 100%; object-fit: contain; }
 
@@ -101,15 +95,15 @@
   .rec-menu[aria-expanded="false"] + nav { display: none; }
   .menu__lista { position: static; min-width: 0; }
 }
+@media (max-width: 48rem) {
+  .rec-reproductor__contenido { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 36rem) {
   .rec-escena-nav { align-items: stretch; }
   .rec-escena-flechas { order: 0; }
   .rec-escena-ir { order: 1; width: 100%; flex-wrap: wrap; }
   .rec-filtro select { width: 100%; }
-  .rec-reproductor__contenido { flex-direction: column; align-items: stretch; gap: 1rem; }
-  .rec-escena-selector { flex: 1 1 auto; width: 100%; }
-  .rec-reproductor__medio video,
-  .rec-reproductor__medio .rec-imagen img { max-height: 55vh; }
+  .rec-reproductor { padding: .75rem; }
 }
 
 /* Navegación de escenas: flechas y contador a la izquierda; selector a la derecha. */
@@ -158,10 +152,10 @@
 .rec-visor-escena {
   position: relative;
   width: 100%;
-  height: clamp(20rem, 62vh, 42rem);
+  aspect-ratio: 16 / 9;
   min-width: 0;
   overflow: hidden;
-  background: #fff;
+  background: #0d1625;
   touch-action: pan-y;
 }
 .rec-visor-escena__pista {
@@ -203,7 +197,6 @@
   max-height: 100%;
   object-fit: contain;
 }
-.rec-visor-escena__archivo img { object-fit: cover; }
 .rec-visor-escena__archivo audio { width: min(100%, 32rem); }
 .rec-visor-escena__vacio { background: #fff; }
 .rec-titulo-recorrido { margin-block: 1rem; }
@@ -255,9 +248,22 @@
 .rec-escena-selector__campo form { display: block; margin: 0; }
 
 @media (max-width: 36rem) {
-  .rec-visor-escena { height: clamp(17rem, 54vh, 32rem); }
-  .rec-visor-escena__archivo { padding: 0; }
   .rec-visor-escena__flecha { width: 2rem; height: 2rem; }
+}
+
+/* En ventanas bajas, deja espacio para la imagen y los controles. */
+@media (min-width: 40rem) and (max-height: 48rem) {
+  #escenas > h1 { font-size: clamp(1.5rem, 4vh, 2rem); }
+  #escenas > h1, #escenas > p, .rec-titulo-recorrido,
+  .rec-escena-nav, .rec-reproductor { margin-block: .5rem; }
+  .rec-reproductor { padding: .75rem; }
+  .rec-reproductor__contenido { grid-template-columns: minmax(0, 1fr) min(32%, 15rem); }
+  .rec-punto-selector { margin-top: 0; }
+  .rec-visor-escena {
+    max-width: max(16rem, calc((100vh - 19rem) * 16 / 9));
+    max-width: max(16rem, calc((100dvh - 19rem) * 16 / 9));
+    margin-inline: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

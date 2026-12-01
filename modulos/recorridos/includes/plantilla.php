@@ -55,7 +55,7 @@ function rec_selector(string $campo, string $etiqueta, array $opciones, int|stri
 // Recorrido y escena comparten el mismo formulario de confirmación.
 function rec_confirmar_baja(array $fila, string $tipo, string $volver, string $incluye): void
 {
-    if ($fila['estado'] === 'publicado') {
+    if ($tipo === 'recorrido' && $fila['estado'] === 'publicado') {
         mensaje('error', 'Archiva el recorrido antes de continuar.');
         redirigir($volver);
     }

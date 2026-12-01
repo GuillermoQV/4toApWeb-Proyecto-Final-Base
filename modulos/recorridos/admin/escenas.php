@@ -84,7 +84,7 @@ rec_cabecera('Escenas de ' . $recorrido['titulo']);
           <th scope="col">Editar</th>
           <th scope="col">Puntos de interés</th>
           <th scope="col">Cargar medios</th>
-          <?php if ($recorrido['estado'] !== 'publicado'): ?><th scope="col">Eliminar</th><?php endif; ?>
+          <th scope="col">Eliminar</th>
         </tr>
       </thead>
       <tbody>
@@ -105,9 +105,7 @@ rec_cabecera('Escenas de ' . $recorrido['titulo']);
             <td><a class="boton boton--secundario rec-escenas-accion" href="escena-editar.php?id=<?= $id ?>">Editar escena</a></td>
             <td><a class="boton boton--secundario rec-escenas-accion" href="puntos.php?escena_id=<?= $id ?>">Puntos de interés</a></td>
             <td><a class="boton boton--secundario rec-escenas-accion" href="medios.php?escena_id=<?= $id ?>">Cargar medios</a></td>
-            <?php if ($recorrido['estado'] !== 'publicado'): ?>
-              <td><a class="rec-escenas-eliminar" href="escena-eliminar.php?id=<?= $id ?>">Eliminar escena</a></td>
-            <?php endif; ?>
+            <td><a class="rec-escenas-eliminar" href="escena-eliminar.php?id=<?= $id ?>">Eliminar escena</a></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
