@@ -93,8 +93,8 @@ function rec_eliminar_medio(array $escena, ?int $id): void
 function rec_eliminar_con_medios(int $recorridoId, string $tipo, int $id): void
 {
     $archivos = rec_transaccion($recorridoId, function (array $recorrido) use ($tipo, $id, $recorridoId): array {
-        if ($tipo !== 'punto' && $recorrido['estado'] === 'publicado') {
-            throw new DomainException('Archiva el recorrido antes de eliminarlo o quitar una escena.');
+        if ($tipo === 'recorrido' && $recorrido['estado'] === 'publicado') {
+            throw new DomainException('Archiva el recorrido antes de eliminarlo.');
         }
         [$buscar, $borrar] = match ($tipo) {
             'recorrido' => [
@@ -107,6 +107,9 @@ function rec_eliminar_con_medios(int $recorridoId, string $tipo, int $id): void
         $archivos = rec_consulta($buscar, [$id])->fetchAll(PDO::FETCH_COLUMN);
         rec_consulta($borrar, [$id]);
         if ($tipo === 'escena') {
+            if ($recorrido['estado'] === 'publicado' && !rec_tiene_medio_principal($recorridoId)) {
+                throw new DomainException('Agrega una imagen principal a otra escena o archiva el recorrido antes de eliminar esta escena.');
+            }
             rec_renumerar($recorridoId);
         }
         return $archivos;
